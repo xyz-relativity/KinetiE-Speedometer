@@ -1,6 +1,7 @@
 package com.xyz.relativity.kineticespeedometer;
 
 import android.Manifest;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -14,6 +15,7 @@ import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
 import android.location.Location;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -100,6 +102,7 @@ public class MainActivity extends AppCompatActivity implements ILocationListener
 	private static final int GPS_MIN_UPDATE_INTERVAL_MILLISECONDS = 0;
 	/** Sub-folder of the app's external files directory that holds debug recordings. */
 	private static final String RECORDINGS_DIRECTORY = "recordings";
+	private static final String PATREON_URL = "https://www.patreon.com/climb_the_world/overview";
 	/** Low-pass factor for the gravity estimate when only a raw accelerometer is available. */
 	private static final float RAW_GRAVITY_SMOOTHING = 0.02f;
 
@@ -285,6 +288,17 @@ public class MainActivity extends AppCompatActivity implements ILocationListener
 			recordingsRoot = getFilesDir();
 		}
 		recorder = new SensorRecorder(new File(recordingsRoot, RECORDINGS_DIRECTORY));
+		// A tap on the version opens the Patreon page, a long press toggles the recorder.
+		findViewById(R.id.textVersionString).setOnClickListener(new View.OnClickListener() {
+			@Override
+			public void onClick(View v) {
+				try {
+					startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(PATREON_URL)));
+				} catch (ActivityNotFoundException ignore) {
+					// No browser to open it with.
+				}
+			}
+		});
 		findViewById(R.id.textVersionString).setOnLongClickListener(new View.OnLongClickListener() {
 			@Override
 			public boolean onLongClick(View v) {

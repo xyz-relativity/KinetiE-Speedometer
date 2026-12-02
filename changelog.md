@@ -1,3 +1,7 @@
+=2026.12-2=
+========
+- Open the Patreon page with a tap on the version.
+
 =2026.12-1=
 ========
 - Estimate the speed from the phone's motion sensors together with the GPS. The needle and the graph move smoothly between GPS fixes, and keep going for a while when the GPS drops out.

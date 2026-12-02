@@ -1,3 +1,13 @@
+=2026.12-1=
+========
+- Estimate the speed from the phone's motion sensors together with the GPS. The needle and the graph move smoothly between GPS fixes, and keep going for a while when the GPS drops out.
+- Show where the speed comes from in the top corner: GPS, dead reckoning with the seconds since the last fix, or no GPS fix.
+- Pick how much history the graph shows: 1, 5 or 10 minutes.
+- Keep the status and navigation bars visible.
+- Keep the odometer exact past 10,000 km.
+- Record the sensors and the GPS to a file with a long press on the version, to tune the speed estimate on real drives.
+- Needs Android 6 or newer.
+
 =2023.05-1=
 ========
 - Add soft glow around all numbers.

@@ -7,8 +7,8 @@ android {
         applicationId "com.xyz.relativity.kineticespeedometer"
         minSdkVersion 23
         targetSdkVersion 37
-        versionCode 202007207
-        versionName "2023.05-2"
+        versionCode 202007208
+        versionName "2026.12-1"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }

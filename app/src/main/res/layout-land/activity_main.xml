@@ -86,36 +86,43 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <!-- History selector between dial and chart, stacked so it stays clear of the status text. -->
+        <!-- History selector stacked on top of the graph, inside the chart column. -->
         <LinearLayout
-            android:id="@+id/historyWindowRow"
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:gravity="bottom"
-            android:orientation="vertical"
-            android:paddingBottom="8dp">
-
-            <Button
-                android:id="@+id/historyWindow10"
-                style="@style/HistoryWindowButton"
-                android:text="@string/history_10_min" />
-
-            <Button
-                android:id="@+id/historyWindow5"
-                style="@style/HistoryWindowButton"
-                android:text="@string/history_5_min" />
-
-            <Button
-                android:id="@+id/historyWindow1"
-                style="@style/HistoryWindowButton"
-                android:text="@string/history_1_min" />
-        </LinearLayout>
-
-        <com.github.mikephil.charting.charts.LineChart
-            android:id="@+id/historyChart"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="0.4"
-            android:background="#00ffffff" />
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/historyWindowRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="end|center_vertical"
+                android:orientation="horizontal"
+                android:paddingEnd="8dp">
+
+                <Button
+                    android:id="@+id/historyWindow10"
+                    style="@style/HistoryWindowButton"
+                    android:text="@string/history_10_min" />
+
+                <Button
+                    android:id="@+id/historyWindow5"
+                    style="@style/HistoryWindowButton"
+                    android:text="@string/history_5_min" />
+
+                <Button
+                    android:id="@+id/historyWindow1"
+                    style="@style/HistoryWindowButton"
+                    android:text="@string/history_1_min" />
+            </LinearLayout>
+
+            <com.github.mikephil.charting.charts.LineChart
+                android:id="@+id/historyChart"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:background="#00ffffff" />
+        </LinearLayout>
     </LinearLayout>
 </RelativeLayout>

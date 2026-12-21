@@ -10,6 +10,7 @@ import android.content.pm.PackageManager;
 import android.content.res.Resources;
 import android.content.res.TypedArray;
 import android.graphics.Color;
+import android.graphics.Paint;
 import android.hardware.Sensor;
 import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
@@ -24,6 +25,7 @@ import android.os.SystemClock;
 import android.util.DisplayMetrics;
 import android.util.TypedValue;
 import android.view.View;
+import android.view.ViewTreeObserver;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.Button;
@@ -131,6 +133,7 @@ public class MainActivity extends AppCompatActivity implements ILocationListener
 	private int chartWindowIndex = DEFAULT_CHART_WINDOW_INDEX;
 	private long lastChartSampleMs = Long.MIN_VALUE;
 	private final Button[] historyWindowButtons = new Button[CHART_WINDOWS_SECONDS.length];
+	private int lastHistoryRowWidthPx = Integer.MIN_VALUE;
 
 	// --- UI Decoupling Handler and Interval ---
 	private static final int UI_UPDATE_INTERVAL_MS = 100; // 10Hz rendering rate
@@ -375,6 +378,44 @@ public class MainActivity extends AppCompatActivity implements ILocationListener
 				}
 			});
 		}
+		final View historyRow = findViewById(R.id.historyWindowRow);
+		if (historyRow != null) {
+			historyRow.post(new Runnable() {
+				@Override public void run() { fitHistoryButtonLabels(historyRow); }
+			});
+			historyRow.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
+				@Override public void onGlobalLayout() { fitHistoryButtonLabels(historyRow); }
+			});
+		}
+	}
+
+	/** Switches the history selector between full labels ("10 min") and short ones ("10") based on available width. */
+	private void fitHistoryButtonLabels(View row) {
+		if (row == null || historyWindowButtons[0] == null) return;
+		int width = row.getWidth();
+		if (width <= 0 || width == lastHistoryRowWidthPx) return; // only react to actual size changes
+		lastHistoryRowWidthPx = width;
+
+		final int[] fullRes = {R.string.history_10_min, R.string.history_5_min, R.string.history_1_min};
+		Paint paint = historyWindowButtons[0].getPaint();
+		float neededPx = 0f;
+		for (int i = 0; i < fullRes.length; i++) {
+			if (historyWindowButtons[i] == null) continue;
+			neededPx += paint.measureText(getString(fullRes[i])) + historyWindowButtons[i].getPaddingLeft() + historyWindowButtons[i].getPaddingRight();
+		}
+		boolean fits = neededPx <= width + 1f; // small tolerance for rounding
+
+		for (int i = 0; i < fullRes.length; i++) {
+			if (historyWindowButtons[i] == null) continue;
+			String full = getString(fullRes[i]);
+			historyWindowButtons[i].setText(fits ? full : shortLabel(full));
+		}
+	}
+
+	/** "10 min" -> "10" */
+	private static String shortLabel(String label) {
+		int idx = label.toLowerCase().lastIndexOf("min");
+		return (idx > 0 ? label.substring(0, idx) : label).trim();
 	}
 
 	/** Highlights the chosen button and pins the chart to that much history. */
